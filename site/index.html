@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blue Door Kitchen Expansion Finder</title>
+<meta name="description" content="Upload the yearly CACFP site file and get the top 10 unaffiliated sites Blue Door Kitchen should approach, with a map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Boys &amp; Girls Clubs of Greater Tarrant County</p>
+    <h1>Blue Door Kitchen expansion finder</h1>
+    <p class="lede">Add the state's CACFP site file for the year. You get the ten best unaffiliated sites to approach, scored and mapped against the sites BGCGTC already serves.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="upload" aria-labelledby="up-h">
+    <h2 id="up-h"><span class="step">1</span> Add this year's CACFP file</h2>
+    <label class="drop" id="drop" for="file">
+      <input id="file" type="file" accept=".xls,.xlsx,.csv" hidden>
+      <strong id="drop-title">Drop the file here, or click to choose it</strong>
+      <span id="drop-sub">Excel (.xls, .xlsx) or CSV. It is read inside your browser and never uploaded anywhere.</span>
+    </label>
+    <p class="help">Get the file from the
+      <a href="https://data.texas.gov/browse?q=CACFP%20Centers%20Site-Level%20Contact%20and%20Program%20Participation" target="_blank" rel="noopener">Texas Open Data Portal</a>:
+      search for <em>CACFP Centers &ndash; Site-Level Contact and Program Participation</em>, pick the newest program year, then Export.
+      Use the whole file as downloaded. Nothing needs to be deleted first.</p>
+    <p id="error" class="error" role="alert" hidden></p>
+    <p id="status" class="status" role="status" hidden></p>
+  </section>
+
+  <section id="results" hidden aria-labelledby="res-h">
+    <div class="res-head">
+      <h2 id="res-h"><span class="step">2</span> Top 10 sites to approach</h2>
+      <div class="dl">
+        <button type="button" id="dl-top" class="btn">Download top 10 (CSV)</button>
+        <button type="button" id="dl-all" class="btn ghost">Download full ranking (CSV)</button>
+      </div>
+    </div>
+
+    <ul id="funnel" class="funnel" aria-label="How the file was narrowed down"></ul>
+    <p id="warning" class="warning" hidden></p>
+
+    <div class="grid">
+      <ol id="list" class="list"></ol>
+      <aside class="mapcol" aria-label="Map">
+        <div class="legend" id="legend">
+          <span><i class="k k-top">1</i> Top 10 recommended</span>
+          <span><i class="k k-served"></i> <b id="served-n"></b> already served by BGCGTC</span>
+          <span><i class="k k-kitchen"></i> Blue Door Kitchen</span>
+        </div>
+        <div id="map" class="map"></div>
+        <p class="map-note" id="map-note" hidden></p>
+      </aside>
+    </div>
+
+    <p class="caveat">The state file cannot tell us whether a site serves hot meals or cold kits, when its current contract ends, or whether it wants to switch. Call the top sites to confirm before investing time.</p>
+  </section>
+
+  <section class="how" aria-labelledby="how-h">
+    <details>
+      <summary id="how-h">How sites are scored</summary>
+      <p>Each site gets 0&ndash;100 on six criteria. Each score is multiplied by the criterion's weight and added up into a Fit Score out of 100. Only <b>unaffiliated</b> sites are scored, and anything BGCGTC already sponsors is left out. Sites more than 80 estimated road miles from the kitchen are not ranked.</p>
+      <ol id="criteria" class="criteria"></ol>
+    </details>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  Weights and thresholds are the team's judgment calls, set at the top of <code>ranker.js</code>.
+  Map tiles &copy; OpenStreetMap contributors &copy; CARTO.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="ranker.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
