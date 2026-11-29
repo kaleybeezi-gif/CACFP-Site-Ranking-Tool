@@ -168,7 +168,7 @@
 
   function leafletMap(el) {
     var map = L.map(el, { scrollWheelZoom: true, zoomControl: true }).setView([CFG.kitchen.lat, CFG.kitchen.lon], 9);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png?key=cb1_5hw7_1_eefbf9b71ec4a88b2074eabc", {
       maxZoom: 18, subdomains: "abcd",
       attribution: "&copy; <a href='https://www.openstreetmap.org/copyright'>OpenStreetMap</a> contributors &copy; <a href='https://carto.com/attributions'>CARTO</a>"
     }).addTo(map);
